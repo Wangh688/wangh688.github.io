@@ -23,6 +23,7 @@ window.SITE_DATA = {
     "Causal Disentanglement, Counterfactual Learning",
     "Multi-view Clustering, Representation Learning, Contrastive Learning"
   ],
+  projects: [],
   // Publications appear in this order. See README.md for the data format.
   publications: [],
   publicationNote: "",

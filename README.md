@@ -8,6 +8,8 @@ Update `site-data.js`:
 
 - `profile`: name, affiliation, role, portrait, English biography paragraphs, and optional links.
 - `researchInterests`: three strings, one per research row, with related topics separated by commas. Narrow screens wrap each row naturally.
+- `projects` lists entries on the [Projects page](https://wangh688.github.io/?page=projects). Each entry needs a `title` and may include a `description` and a `url`. An empty list shows “To be updated.”
+- The [Contact page](https://wangh688.github.io/?page=contact) uses the same name, affiliation, and public links as the homepage.
 - `publications`: publications in the order you want them displayed.
 - `news`, `experience`, and `awards`: empty arrays keep the sections visible with a "To be updated." message; adding entries replaces that message. Experience appears immediately below News.
 

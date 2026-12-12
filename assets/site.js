@@ -41,7 +41,8 @@
     $('display-name').textContent = profile.name;
     const biography = profile.biography || [];
     const affiliation = externalLink(profile.affiliationUrl, escape(localized(profile.affiliation)));
-    const school = profile.school ? `the ${externalLink(profile.schoolUrl, escape(localized(profile.school)))}, ` : '';
+    const schoolLink = externalLink(profile.schoolUrl, escape(profile.school));
+    const school = profile.school ? `the ${schoolLink}, ` : '';
     const chineseName = profile.nameChinese ? ` (<span class="chinese-name" lang="zh-CN">${escape(profile.nameChinese)}</span>)` : '';
     const fallback = `<p>Hi, I am <strong>${escape(profile.name)}</strong>${chineseName}. I am an ${escape(localized(profile.role).toLowerCase())} at ${school}${affiliation}.</p>`;
     $('biography').innerHTML = biography.length ? biography.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('') : fallback;
@@ -53,6 +54,13 @@
     ];
     if (safeUrl(profile.cv)) links.push(externalLink(profile.cv, t('cv')));
     $('social-links').innerHTML = links.join('');
+    const contacts = [
+      email && `<a href="${escape(email)}">${icon.email}${escape(profile.email)}</a>`,
+      safeUrl(profile.github) && externalLink(profile.github, `${icon.github}GitHub`),
+      safeUrl(profile.scholar) && externalLink(profile.scholar, `${icon.scholar}${t('scholar')}`)
+    ];
+    $('contact-details').innerHTML = `<p><strong>${escape(profile.name)}</strong>${chineseName}<br>${[schoolLink, affiliation].filter(Boolean).join('<br>')}</p>
+      <div class="contact-links">${contacts.join('')}</div>`;
     $('footer-name').textContent = profile.name;
     $('copyright-year').textContent = new Date().getFullYear();
     const portraitSlot = $('portrait-slot');
@@ -115,6 +123,12 @@
   }
 
   function renderOptionalSections() {
+    const projects = (data.projects || []).filter((project) => project?.title?.trim());
+    $('project-list').hidden = !projects.length;
+    $('projects-empty').hidden = projects.length > 0;
+    $('project-list').innerHTML = projects.map((project) =>
+      `<li><h3 class="paper-title">${externalLink(project.url, escape(project.title))}</h3>${project.description ? `<p>${escape(project.description)}</p>` : ''}</li>`
+    ).join('');
     const news = data.news || [];
     $('news-list').hidden = news.length === 0;
     $('news-empty').hidden = news.length > 0;
@@ -138,80 +152,36 @@
   }
 
   function initializeNavigation() {
-    const navigation = $('navigation');
-    const links = [...navigation.querySelectorAll('a[href^="#"]')];
-    const sections = [...document.querySelectorAll('main section[id]')]
-      .filter((section) => links.some((link) => link.hash === `#${section.id}`));
-    const header = document.querySelector('.site-header');
-    // Several headings can share the last possible scroll position on a short page.
-    // Keep a chosen anchor through smooth scrolling and reflow until the reader scrolls.
-    let chosenSection = null;
-    let frame = 0;
+    const links = [...$('navigation').querySelectorAll('a[data-page]')];
+    const sections = document.querySelectorAll('main > section');
 
-    function activate(id) {
-      links.forEach((link) => {
-        const active = link.hash === `#${id}`;
-        link.classList.toggle('active', active);
-        if (active) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
+    function showPage() {
+      const requested = new URLSearchParams(location.search).get('page');
+      const current = links.find((link) => link.dataset.page === requested) || links[0];
+      const page = current.dataset.page;
+      sections.forEach((section) => {
+        section.hidden = (section.dataset.page || 'home') !== page;
       });
+      links.forEach((link) => {
+        link.classList.toggle('active', link === current);
+        if (link === current) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      document.title = page === 'home' ? data.profile.name : `${current.textContent} · ${data.profile.name}`;
+      $('announcement').textContent = current.textContent;
     }
 
-    function releaseNavigation() {
-      chosenSection = null;
-    }
-
-    function selectAnchor(hash) {
-      const section = sections.find((item) => `#${item.id}` === hash);
-      if (!section) return false;
-      activate(section.id);
-      chosenSection = section;
-      return true;
-    }
-
-    function updateFromScroll() {
-      frame = 0;
-      if (chosenSection) return;
-      const threshold = header.getBoundingClientRect().bottom + 28;
-      let current = sections[0];
-      for (const section of sections) {
-        if (section.getBoundingClientRect().top <= threshold) current = section;
-      }
-      if (window.scrollY > 1 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
-        current = sections[sections.length - 1];
-      }
-      activate(current.id);
-    }
-
-    function onScroll() {
-      if (!chosenSection && !frame) frame = requestAnimationFrame(updateFromScroll);
-    }
-
-    header.addEventListener('click', (event) => {
+    document.querySelector('.site-header').addEventListener('click', (event) => {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      const link = event.target.closest('a[href^="#"]');
-      if (link) selectAnchor(link.hash);
+      const link = event.target.closest('a[data-page]');
+      if (!link) return;
+      event.preventDefault();
+      if (link.href !== location.href) history.pushState(null, '', link.href);
+      showPage();
+      window.scrollTo({ top: 0, behavior: 'instant' });
     });
-    window.addEventListener('hashchange', () => {
-      if (!selectAnchor(window.location.hash)) { releaseNavigation(); updateFromScroll(); }
-    });
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', () => {
-      if (!chosenSection) return onScroll();
-      const bounds = chosenSection.getBoundingClientRect();
-      if (bounds.top >= window.innerHeight || bounds.bottom <= header.getBoundingClientRect().bottom) {
-        chosenSection.scrollIntoView({ block: 'start', behavior: 'instant' });
-      }
-    });
-    window.addEventListener('wheel', releaseNavigation, { passive: true });
-    window.addEventListener('touchmove', releaseNavigation, { passive: true });
-    window.addEventListener('pointerdown', (event) => {
-      if (event.target === document.documentElement || event.button === 1) releaseNavigation();
-    });
-    window.addEventListener('keydown', (event) => {
-      if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
-      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Tab'].includes(event.key)) releaseNavigation();
-    });
-    if (!selectAnchor(window.location.hash)) updateFromScroll();
+    window.addEventListener('popstate', showPage);
+    showPage();
   }
 
   $('year-filters').addEventListener('click', (event) => {

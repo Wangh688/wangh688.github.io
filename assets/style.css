@@ -179,6 +179,11 @@ svg { display: block; }
   margin-bottom: .8rem;
 }
 .section-empty, .publication-empty { color: var(--muted); font-style: italic; font-size: 1rem; }
+.project-list { list-style: none; padding: 0; }
+.project-list li + li { margin-top: 1rem; }
+.contact-links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-top: .85rem; }
+.contact-links a { display: inline-flex; align-items: center; gap: .4rem; overflow-wrap: anywhere; }
+.contact-links svg { flex: none; width: 1.1em; height: 1.1em; }
 .research-list { line-height: 1.65; padding-left: 2rem; }
 .research-list li::marker { color: var(--heading); }
 .news-list { list-style: none; padding: 0; }
@@ -264,10 +269,8 @@ svg { display: block; }
 .copy-citation { position: absolute; right: .4rem; top: .4rem; background: #fff; border: 1px solid var(--rule); padding: .15rem .65rem; font-size: .89rem; }
 
 @media (max-width: 780px) {
-  :root { --inset: 1.1rem; --header-height: 5.8rem; }
-  .header-inner { flex-direction: column; justify-content: center; gap: .15rem; padding-top: .45rem; }
+  :root { --inset: 1.1rem; }
   .site-name { font-size: 1.48rem; }
-  .nav-link { padding-block: .65rem; }
   .masthead { gap: .9rem; }
   .portrait-slot { width: 120px; }
   .research-banner { min-height: 155px; }
@@ -276,13 +279,12 @@ svg { display: block; }
   .publication { grid-template-columns: 190px minmax(0,1fr); gap: 1rem; }
 }
 @media (max-width: 570px) {
-  :root { --inset: 1rem; --header-height: 7.55rem; }
+  :root { --inset: 1rem; --header-height: 5rem; }
   body { font-size: 1rem; }
-  #navigation { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; column-gap: 1.65rem; }
-  .nav-link { padding: .45rem 0; text-align: center; }
-  .nav-link + .nav-link { margin-left: 0; }
-  .nav-link + .nav-link::before { left: -.825rem; }
-  .nav-link:nth-child(4)::before { content: none; }
+  .header-inner { flex-direction: column; justify-content: center; gap: .15rem; padding-top: .45rem; }
+  .nav-link { padding: .55rem 0; }
+  .nav-link + .nav-link { margin-left: 1.25rem; }
+  .nav-link + .nav-link::before { left: -.625rem; }
   .masthead { gap: .55rem; align-items: stretch; }
   .portrait-slot { width: clamp(6rem, 27vw, 7.5rem); align-self: center; }
   .research-banner { min-height: 124px; }
