@@ -202,9 +202,6 @@ svg { display: block; }
   border-top: 1px solid var(--rule);
   text-align: center;
 }
-.credit { display: inline-block; margin-left: .4em; }
-.site-footer a { text-decoration: none; }
-.site-footer a:hover { text-decoration: underline; }
 
 /* Publications */
 .section-note { color: var(--muted); font-size: .94rem; margin-bottom: .8rem; }
@@ -298,7 +295,6 @@ svg { display: block; }
   .experience-item, .news-item, .publication { grid-template-columns: minmax(0,1fr); gap: .2rem; }
   .experience-item h3, .experience-item p:not(:first-child) { grid-column: 1; }
   .paper-figure { max-width: 21rem; margin-bottom: .75rem; }
-  .credit { display: block; margin: .1rem 0 0; }
 }
 @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
 @media print {
