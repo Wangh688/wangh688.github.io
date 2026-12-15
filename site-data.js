@@ -25,8 +25,31 @@ window.SITE_DATA = {
   ],
   projects: [],
   // Publications appear in this order. See README.md for the data format.
-  publications: [],
-  publicationNote: "",
+  publications: [
+    {
+      title: "CFI-MEF: Causal Factor Intervention for Multi-Exposure Image Fusion",
+      authors: [
+        { name: "Hao Wang", isSelf: true, marker: "†" },
+        { name: "Dexuan Zhao", marker: "†" },
+        { name: "Yi Xiao", marker: "*" },
+        { name: "Tingting Zheng" },
+        { name: "Laibin Chang" },
+        { name: "Kui Jiang" }
+      ],
+      year: "2027",
+      venue: "AAAI Conference on Artificial Intelligence",
+      shortVenue: "AAAI",
+      badges: ["CCF-A"],
+      image: "./assets/papers/cfi-mef/pipeline.png",
+      imageAlt: "CFI-MEF pipeline showing causal interventions, factor disentanglement, reliability calibration, and reliability-aware fusion",
+      imageWidth: 1800,
+      imageHeight: 1013,
+      figureUrl: "./assets/papers/cfi-mef/pipeline.pdf",
+      url: "https://github.com/Wangh688/CFI-MEF",
+      links: { pdf: "", code: "https://github.com/Wangh688/CFI-MEF" }
+    }
+  ],
+  publicationNote: "† Equal Contribution    * Corresponding Author",
   news: [],
   experience: [],
   awards: []

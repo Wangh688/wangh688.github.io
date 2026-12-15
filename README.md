@@ -47,7 +47,7 @@ Add an object to `publications`. Replace empty strings with accurate information
 }
 ```
 
-The publication layout uses a figure on the left and title, authors, venue, year, and resource links on the right. On narrow screens, the figure moves above the text. Figures use `object-fit: contain` so diagrams are not cropped. The author's own name is emphasized. Missing links are omitted. Year filtering, search, and expandable/copyable BibTeX appear when publications are supplied.
+The publication layout uses a figure on the left and a blue title, authors, venue, year, and resource links on the right, in Times New Roman. Figures retain their full proportions and move above the text on narrow screens. Set `figureUrl` to enable a full-size figure link, and `imageWidth` and `imageHeight` to its preview dimensions. The author's own name and conference acronym are bold. Author `marker` values show contribution and correspondence symbols, explained by `publicationNote`. Badges appear beside the resource links. Missing links are omitted. Year filtering and search appear when there are at least two publications. BibTeX is available when supplied.
 
 Use relative asset paths starting with `./assets/` to support both a GitHub Pages project path and a future root-domain site.
 

@@ -89,12 +89,16 @@
       return isSelf ? `<strong>${text}</strong>` : text;
     }).join(', ');
     const imageUrl = safeUrl(paper.image);
-    const figure = imageUrl ? `<img src="${escape(imageUrl)}" alt="${escape(localized(paper.imageAlt) || title)}" loading="lazy" width="400" height="250">` : `<div class="paper-figure-placeholder">${icon.paper}<span>${escape(paper.shortVenue || 'PAPER')}</span></div>`;
-    const venue = [localized(paper.venue), paper.year].filter(Boolean).map(escape).join(', ');
+    const figure = imageUrl ? `<img src="${escape(imageUrl)}" alt="${escape(localized(paper.imageAlt) || title)}" loading="lazy" width="${escape(paper.imageWidth || 400)}" height="${escape(paper.imageHeight || 250)}">` : `<div class="paper-figure-placeholder">${icon.paper}<span>${escape(paper.shortVenue || 'PAPER')}</span></div>`;
+    const figureMarkup = safeUrl(paper.figureUrl) ? externalLink(paper.figureUrl, figure, 'paper-figure') : `<div class="paper-figure">${figure}</div>`;
+    const venueName = escape(localized(paper.venue));
+    const venueAcronym = paper.shortVenue ? ` (<strong>${escape(paper.shortVenue)}</strong>)` : '';
+    const venue = [venueName + venueAcronym, paper.year ? escape(paper.year) : ''].filter(Boolean).join(', ');
     const labels = { pdf: 'PDF', code: 'Code', project: 'Project', dataset: 'Dataset', video: 'Video' };
     const links = Object.entries(labels).filter(([key]) => safeUrl(paper.links?.[key])).map(([key, label]) => externalLink(paper.links[key], label, 'resource-link')).join('');
     const bibtex = paper.bibtex ? `<details class="bibtex"><summary>BibTeX</summary><div class="bibtex-panel"><button type="button" class="copy-citation">${t('copy')}</button><pre><code>${escape(paper.bibtex)}</code></pre></div></details>` : '';
-    return `<article class="publication"><div class="paper-figure">${figure}</div><div class="paper-content"><h3 class="paper-title">${externalLink(paper.url || paper.links?.pdf, escape(title))}</h3>${authorMarkup ? `<p class="paper-authors">${authorMarkup}</p>` : ''}${venue ? `<p class="paper-venue"><em>${venue}</em>${(paper.badges || []).map((badge) => `<span class="paper-badge">${escape(badge)}</span>`).join('')}</p>` : ''}${paper.highlight ? `<p class="paper-highlight">${escape(localized(paper.highlight))}</p>` : ''}${paper.description ? `<p class="paper-abstract">${escape(localized(paper.description))}</p>` : ''}<div class="paper-links">${links}${bibtex}</div></div></article>`;
+    const badges = (paper.badges || []).map((badge) => `<span class="paper-badge">${escape(badge)}</span>`).join('');
+    return `<article class="publication">${figureMarkup}<div class="paper-content"><h3 class="paper-title">${externalLink(paper.url || paper.links?.pdf, escape(title))}</h3>${authorMarkup ? `<p class="paper-authors">${authorMarkup}</p>` : ''}${venue ? `<p class="paper-venue">${venue}</p>` : ''}${paper.highlight ? `<p class="paper-highlight">${escape(localized(paper.highlight))}</p>` : ''}${paper.description ? `<p class="paper-abstract">${escape(localized(paper.description))}</p>` : ''}<div class="paper-links">${badges}${links}${bibtex}</div></div></article>`;
   }
 
   function renderPapers() {
@@ -105,7 +109,7 @@
     $('publication-list').innerHTML = matching.map(paperMarkup).join('');
     $('publication-empty').hidden = matching.length > 0;
     $('publication-empty').textContent = t(publications.length ? 'noResults' : 'noPublications');
-    $('publication-tools').hidden = publications.length === 0;
+    $('publication-tools').hidden = publications.length < 2;
     $('publication-note').hidden = !localized(data.publicationNote);
     $('publication-note').textContent = localized(data.publicationNote);
     document.querySelectorAll('.year-filter').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.year === activeYear)));
