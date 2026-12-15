@@ -119,26 +119,30 @@ svg { display: block; }
   overflow: hidden;
   background: white;
 }
-.research-pattern {
+.research-graph {
   position: absolute;
   inset: 0;
-  z-index: -1;
-  margin-inline: .55rem;
-  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  font-family: "Times New Roman", Times, serif;
   user-select: none;
-  pointer-events: none;
-  color: #a5a9b0;
-  font: italic .74rem/1.64 "Lucida Calligraphy", "Apple Chancery", Georgia, "Times New Roman", serif;
-  text-align: justify;
-  mask-image: radial-gradient(ellipse 35% 53% at center, #0005 2%, #000a 48%, black 88%);
+}
+.research-graph line { stroke: #c9cdd3; stroke-width: 1; }
+.research-graph circle { fill: #a8afb9; stroke: white; stroke-width: 1.5; }
+.research-graph text { fill: #a0a6af; }
+.research-graph line.active { stroke: #9da5b0; }
+.research-graph .topic:hover :is(circle, text) { fill: #757f8b; }
+@media (prefers-reduced-motion: no-preference) {
+  .research-graph :is(line, circle, text) { transition: stroke .2s, fill .2s; }
 }
 #display-name {
   display: block;
+  position: relative;
   font-weight: 600;
   letter-spacing: .044em;
   font-size: clamp(2.7rem, 5vw, 4.1rem);
   line-height: 1.09;
-  color: rgb(34 48 64 / 32%);
+  color: #949da9;
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
@@ -291,7 +295,6 @@ svg { display: block; }
   .portrait-slot { width: 120px; }
   .research-banner { min-height: 155px; }
   #display-name { font-size: 2.7rem; }
-  .research-pattern { font-size: .7rem; line-height: 1.55; margin-inline: .18rem; }
   .publication { grid-template-columns: 190px minmax(0,1fr); gap: 1rem; }
 }
 @media (max-width: 570px) {
@@ -304,8 +307,7 @@ svg { display: block; }
   .masthead { gap: .55rem; align-items: stretch; }
   .portrait-slot { width: clamp(6rem, 27vw, 7.5rem); align-self: center; }
   .research-banner { min-height: 124px; }
-  .research-pattern { opacity: .76; mask-image: linear-gradient(#000 8%, #0004 42% 58%, #000 92%); }
-  #display-name { font-size: clamp(1.65rem, 8vw, 2.55rem); letter-spacing: .015em; color: #465465; }
+  #display-name { font-size: clamp(1.65rem, 8vw, 2.55rem); letter-spacing: .015em; }
   .biography { padding-top: .85rem; }
   .content-section, .cv-page h1 { margin-top: 1.15rem; }
   .content-section h2, .cv-page h1 { font-size: 1.4rem; margin-bottom: .65rem; }
@@ -319,6 +321,6 @@ svg { display: block; }
 @media print {
   :root, body { background: white; box-shadow: none; }
   .site-header { position: static; }
-  #navigation, .publication-tools, .skip-link, .copy-citation, .research-pattern { display: none; }
+  #navigation, .publication-tools, .skip-link, .copy-citation, .research-graph { display: none; }
   .publication { break-inside: avoid; }
 }
