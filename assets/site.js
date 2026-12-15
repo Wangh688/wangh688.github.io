@@ -44,8 +44,11 @@
     const schoolLink = externalLink(profile.schoolUrl, escape(profile.school));
     const school = profile.school ? `the ${schoolLink}, ` : '';
     const chineseName = profile.nameChinese ? ` (<span class="chinese-name" lang="zh-CN">${escape(profile.nameChinese)}</span>)` : '';
-    const fallback = `<p>Hi, I am <strong>${escape(profile.name)}</strong>${chineseName}. I am an ${escape(localized(profile.role).toLowerCase())} at ${school}${affiliation}.</p>`;
-    $('biography').innerHTML = biography.length ? biography.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('') : fallback;
+    const internship = profile.advisor?.name
+      ? ` Now, I am a research intern advised by ${externalLink(profile.advisor.url, escape(profile.advisor.name), 'advisor-link')}.`
+      : '';
+    const introduction = `<p>Hi, I am <strong>${escape(profile.name)}</strong>${chineseName}. I am an ${escape(localized(profile.role).toLowerCase())} at ${school}${affiliation}.${internship}</p>`;
+    $('biography').innerHTML = introduction + biography.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('');
     const email = profile.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email) ? `mailto:${profile.email}` : '';
     const links = [
       socialIcon(profile.github, 'GitHub', icon.github),

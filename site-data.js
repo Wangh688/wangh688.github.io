@@ -11,8 +11,11 @@ window.SITE_DATA = {
     // Example photo path: ./assets/portrait.jpg. Leave empty to hide the portrait.
     portrait: "./assets/portrait-approved.png",
     portraitAlt: "Hao Wang",
-    // An array of English paragraphs. Empty uses the confirmed name and affiliation.
-    biography: [],
+    advisor: { name: "Prof. Yi Xiao", url: "https://www7.zzu.edu.cn/csai/info/1234/3595.htm" },
+    // Additional paragraphs below the introduction.
+    biography: [
+      "My research interests focus on developing generalizable and interpretable models for image restoration, enhancement, and generation. My long-term objective is to build unified visual foundation models capable of understanding diverse image degradations, adaptively restoring visual content, and generating high-quality images. Currently, I am working on all-in-one image restoration, with a particular interest in causal learning and unified visual representation learning."
+    ],
     email: "",
     github: "https://github.com/Wangh688",
     scholar: "",
