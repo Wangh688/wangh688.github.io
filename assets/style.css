@@ -113,12 +113,9 @@ svg { display: block; }
   flex: 1;
   min-width: 0;
   min-height: 175px;
-  padding: 0;
-  border: 0;
   overflow: hidden;
   background: white;
 }
-.research-banner:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .word-orbit {
   position: absolute;
   inset: 0;

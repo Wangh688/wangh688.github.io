@@ -4,8 +4,7 @@
   const canvas = document.querySelector('.word-orbit');
   const ctx = canvas?.getContext('2d');
   if (!ctx) return;
-  const control = canvas.parentElement;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const banner = canvas.parentElement;
   const tau = 2 * Math.PI;
   const font = 'bold 100px "Times New Roman", Times, serif';
   // Follow the circumference from blue through violet and teal, back to blue.
@@ -25,7 +24,7 @@
   let rings = [];
   let width, height, resolution, camera;
   let elapsed = 0, frame = 0, last = 0;
-  let visible = false, paused = reduce.matches;
+  let visible = false, pointer = null;
 
   function vocabulary(w) {
     const vision = 'Computer Vision';
@@ -54,11 +53,11 @@
     words.forEach((word, i) => {
       for (const char of word.toUpperCase()) {
         const advance = ctx.measureText(char).width;
-        if (char !== ' ') glyphs.push({ char, offset: length + advance / 2 });
+        if (char !== ' ') glyphs.push({ char, offset: length + advance / 2, half: advance / 2 + 3 });
         length += advance + 6;
       }
       if (!i) start = (length - 6) / 2;
-      glyphs.push({ char: '✦', offset: length + 76 });
+      glyphs.push({ char: '✦', offset: length + 76, half: 24 });
       length += 152;
     });
     for (const g of glyphs) g.angle = tau * (g.offset - start) / length;
@@ -150,6 +149,20 @@
     paint(rings[0], true);
   }
 
+  // Invert the same projection used to paint each letter. A pointer in the
+  // empty middle of the rings should not stop them.
+  function overLetter() {
+    if (!pointer) return false;
+    return rings.some(({ glyphs, size }) => glyphs.some(g => {
+      const det = g.a * g.d - g.b * g.c;
+      if (Math.abs(det) < .06) return false;
+      const dx = pointer.x - g.x, dy = pointer.y - g.y;
+      const x = (dx * g.d - dy * g.c) / det;
+      const y = (dy * g.a - dx * g.b) / det;
+      return Math.abs(x) <= g.half * size + 1.5 && Math.abs(y) <= 34 * size + 2;
+    }));
+  }
+
   function resize() {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
@@ -168,6 +181,7 @@
       band(growth, radius * .625, -span * .18, -span * .208, .146)
     ];
     draw();
+    update();
   }
 
   function tick(time) {
@@ -175,25 +189,41 @@
       if (last) elapsed += Math.min(time - last, 80) / 1000;
       last = time;
       draw();
+      if (overLetter()) {
+        frame = last = 0;
+        return;
+      }
     }
     frame = requestAnimationFrame(tick);
   }
 
   function update() {
-    cancelAnimationFrame(frame);
-    last = 0;
-    control.setAttribute('aria-label', paused ? 'Resume rotating words' : 'Pause rotating words');
-    if (visible && !paused && !document.hidden) frame = requestAnimationFrame(tick);
+    if (!visible || document.hidden || overLetter()) {
+      cancelAnimationFrame(frame);
+      frame = last = 0;
+    } else if (!frame) {
+      frame = requestAnimationFrame(tick);
+    }
   }
 
-  control.addEventListener('click', () => { paused = !paused; update(); });
-  reduce.addEventListener('change', () => { paused = reduce.matches; update(); });
+  banner.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') return;
+    const rect = canvas.getBoundingClientRect();
+    pointer = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    update();
+  });
+  function leave() {
+    pointer = null;
+    update();
+  }
+  banner.addEventListener('pointerleave', leave);
+  banner.addEventListener('pointercancel', leave);
   document.addEventListener('visibilitychange', update);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
+    if (!visible) pointer = null;
     update();
   }).observe(canvas);
   new ResizeObserver(resize).observe(canvas);
   resize();
-  update();
 })();

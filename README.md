@@ -80,7 +80,7 @@ The homepage is published at [https://wangh688.github.io/](https://wangh688.gith
 
 The white page on a gray background and left portrait are inspired by [Sen Fang's homepage](https://fangsen9000.github.io/). The publication layout draws on [Yi Xiao's homepage](https://xy-boy.github.io/).
 
-The two rotating word rings are inspired by [Devault's Text Ring](https://devault.design/threejs-examples/text-ring). The homepage projects the lettering locally with Canvas. Edit the labels, compact screen variants, and colours in `assets/word-orbit.js`. Click or tap the banner to pause or resume. Reduced motion starts with a static view.
+The two rotating word rings are inspired by [Devault's Text Ring](https://devault.design/threejs-examples/text-ring). The homepage projects the lettering locally with Canvas. Edit the labels, compact screen variants, and colours in `assets/word-orbit.js`. Both rings play automatically. Hover over a letter to pause both rings and move away to resume. Animation stops while the banner is off screen.
 
 The favicon uses the approved interlocking HW monogram, with pure black letters on a pure white background. The SVG preserves the approved artwork as vector outlines, with tighter margins for visibility in browser tabs. A multi-size `favicon.ico` provides 16, 32, and 48 px versions. Both Home and CV reference the same icon.
 
