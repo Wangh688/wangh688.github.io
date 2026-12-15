@@ -264,7 +264,7 @@ svg { display: block; }
 .paper-content { min-width: 0; line-height: 1.45; }
 .paper-authors strong { font-weight: 700; }
 .paper-authors sup { font-size: .72em; }
-.paper-venue { margin-top: .12rem; }
+.paper-venue, .paper-status { margin-top: .12rem; }
 .paper-badge { margin-right: .5rem; color: #e40000; }
 .paper-highlight { margin-top: .25rem; color: #983425; font-size: .95rem; }
 .paper-abstract { margin-top: .44rem; font-size: 1rem; }

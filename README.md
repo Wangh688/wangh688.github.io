@@ -35,6 +35,7 @@ Add an object to `publications`. Replace empty strings with accurate information
   ],
   year: "",
   venue: "",
+  status: "",     // e.g. Under Review; leave venue and year empty if unavailable.
   shortVenue: "",
   badges: [],
   image: "",      // e.g. ./assets/papers/paper-name.png
@@ -47,7 +48,7 @@ Add an object to `publications`. Replace empty strings with accurate information
 }
 ```
 
-The publication layout uses a figure on the left and a black title, authors, venue, year, and resource links on the right, in Times New Roman. Figures retain their full proportions and move above the text on narrow screens. Figures are display-only. Set `imageWidth` and `imageHeight` to the preview dimensions. The author's own name and conference acronym are bold. Author `marker` values show contribution and correspondence symbols, explained by `publicationNote`. Badges appear beside the resource links. Missing links are omitted. Year filtering and search appear when there are at least two publications. BibTeX is available when supplied.
+The publication layout uses a figure on the left and a black title, authors, venue, year, and resource links on the right, in Times New Roman. Figures retain their full proportions and move above the text on narrow screens. Figures are display-only. Set `imageWidth` and `imageHeight` to the preview dimensions. The author's own name and conference acronym are bold. Author `marker` values show contribution and correspondence symbols, explained by `publicationNote`. Review status appears in bold italic when supplied. Badges appear beside the resource links. Missing links are omitted. Year filtering and search appear when publications span multiple years. BibTeX is available when supplied.
 
 Use relative asset paths starting with `./assets/` to support both a GitHub Pages project path and a future root-domain site.
 

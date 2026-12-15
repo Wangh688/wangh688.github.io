@@ -98,18 +98,20 @@
     const links = Object.entries(labels).filter(([key]) => safeUrl(paper.links?.[key])).map(([key, label]) => externalLink(paper.links[key], label, 'resource-link')).join('');
     const bibtex = paper.bibtex ? `<details class="bibtex"><summary>BibTeX</summary><div class="bibtex-panel"><button type="button" class="copy-citation">${t('copy')}</button><pre><code>${escape(paper.bibtex)}</code></pre></div></details>` : '';
     const badges = (paper.badges || []).map((badge) => `<span class="paper-badge">${escape(badge)}</span>`).join('');
-    return `<article class="publication">${figureMarkup}<div class="paper-content"><h3 class="paper-title">${externalLink(paper.url || paper.links?.pdf, escape(title))}</h3>${authorMarkup ? `<p class="paper-authors">${authorMarkup}</p>` : ''}${venue ? `<p class="paper-venue">${venue}</p>` : ''}${paper.highlight ? `<p class="paper-highlight">${escape(localized(paper.highlight))}</p>` : ''}${paper.description ? `<p class="paper-abstract">${escape(localized(paper.description))}</p>` : ''}<div class="paper-links">${badges}${links}${bibtex}</div></div></article>`;
+    const status = paper.status ? `<p class="paper-status"><strong><em>${escape(localized(paper.status))}</em></strong></p>` : '';
+    const resources = badges || links || bibtex ? `<div class="paper-links">${badges}${links}${bibtex}</div>` : '';
+    return `<article class="publication">${figureMarkup}<div class="paper-content"><h3 class="paper-title">${externalLink(paper.url || paper.links?.pdf, escape(title))}</h3>${authorMarkup ? `<p class="paper-authors">${authorMarkup}</p>` : ''}${venue ? `<p class="paper-venue">${venue}</p>` : ''}${status}${paper.highlight ? `<p class="paper-highlight">${escape(localized(paper.highlight))}</p>` : ''}${paper.description ? `<p class="paper-abstract">${escape(localized(paper.description))}</p>` : ''}${resources}</div></article>`;
   }
 
   function renderPapers() {
     const matching = publications.filter((paper) => {
-      const text = [localized(paper.title), localized(paper.venue), paper.year, ...(paper.authors || []).map((author) => typeof author === 'string' ? author : author.name)].join(' ').toLocaleLowerCase();
+      const text = [localized(paper.title), localized(paper.venue), localized(paper.status), paper.year, ...(paper.authors || []).map((author) => typeof author === 'string' ? author : author.name)].join(' ').toLocaleLowerCase();
       return (activeYear === 'all' || String(paper.year) === activeYear) && text.includes(query.toLocaleLowerCase().trim());
     });
     $('publication-list').innerHTML = matching.map(paperMarkup).join('');
     $('publication-empty').hidden = matching.length > 0;
     $('publication-empty').textContent = t(publications.length ? 'noResults' : 'noPublications');
-    $('publication-tools').hidden = publications.length < 2;
+    $('publication-tools').hidden = new Set(publications.map((paper) => String(paper.year || '')).filter(Boolean)).size < 2;
     $('publication-note').hidden = !localized(data.publicationNote);
     $('publication-note').textContent = localized(data.publicationNote);
     document.querySelectorAll('.year-filter').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.year === activeYear)));

@@ -46,6 +46,29 @@ window.SITE_DATA = {
       imageHeight: 1013,
       url: "https://github.com/Wangh688/CFI-MEF",
       links: { pdf: "", code: "https://github.com/Wangh688/CFI-MEF" }
+    },
+    {
+      title: "CoDe-MVC: Counterfactual Debiased Multi-View Clustering via Causal Disentanglement",
+      authors: [
+        { name: "Dexuan Zhao", marker: "†" },
+        { name: "Hao Wang", isSelf: true, marker: "†" },
+        { name: "Yufeng Ling" },
+        { name: "Bowen Dai" },
+        { name: "Yujun Wang" },
+        { name: "Wei Song", marker: "*" },
+        { name: "Shizhe Hu", marker: "*" }
+      ],
+      status: "Under Review",
+      year: "",
+      venue: "",
+      shortVenue: "",
+      badges: [],
+      image: "./assets/papers/code-mvc/pipeline.png",
+      imageAlt: "CoDe-MVC pipeline showing causal disentangled representation learning, counterfactual debiasing, and cross-view fusion and clustering",
+      imageWidth: 1800,
+      imageHeight: 1013,
+      url: "",
+      links: { pdf: "", code: "" }
     }
   ],
   publicationNote: "† Equal Contribution    * Corresponding Author",
