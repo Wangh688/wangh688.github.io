@@ -13,15 +13,15 @@ Update `site-data.js`:
 - `publications`: publications in the order you want them displayed.
 - `news`, `experience`, and `awards`: empty arrays keep the sections visible with a "To be updated." message; adding entries replaces that message. Experience appears immediately below News.
 
-An empty portrait path hides the photo, leaving the banner across the full page. Set `profile.email` and `profile.scholar` to activate the contact icons beside GitHub. An empty `profile.cv` hides the optional CV download link. The CV navigation tab stays available.
+An empty portrait path hides the photo, leaving the banner across the full page. Set `profile.email` and `profile.scholar` to activate the contact icons beside GitHub. An empty `profile.cv` hides the optional CV download link. The CV navigation tab opens the published PDF in a new tab.
 
 The initial HTML also contains the confirmed basic information for visitors without JavaScript. When changing the name, affiliation, or research interests, update those fallback texts and the metadata in `index.html` as well.
 
 ## CV page
 
-The CV navigation tab opens the standalone page at [https://wangh688.github.io/cv/](https://wangh688.github.io/cv/). It currently displays an availability message, with no placeholder resume or inactive download button.
+The CV navigation tab opens [main.pdf](https://wangh688.github.io/cv/main.pdf) directly in a new tab. The previous `/cv/` address redirects to the same PDF.
 
-When the real CV is ready, add the PDF under `assets/cv/` and replace the message in `cv/index.html` with the document or its download link. Set `profile.cv` in `site-data.js` to the PDF path if you also want a direct link in the homepage's contact area.
+Maintain the CV in `../CV/Hao_Wang_CV/main.tex` and compile it to `main.pdf` in the same directory. To publish a revision, copy that compiled `main.pdf` to `cv/main.pdf` in this repository, then commit and push the published copy. Do not create separately named CV PDFs. The website copy is for publication, and the LaTeX source stays in the local CV directory.
 
 ## Add a publication
 
