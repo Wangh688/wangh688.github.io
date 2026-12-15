@@ -16,7 +16,7 @@ window.SITE_DATA = {
     biography: [
       "My research interests focus on developing generalizable and interpretable models for image restoration, enhancement, and generation. My long-term objective is to build unified visual foundation models capable of understanding diverse image degradations, adaptively restoring visual content, and generating high-quality images. Currently, I am working on all-in-one image restoration, with a particular interest in causal learning and unified visual representation learning."
     ],
-    email: "",
+    email: "haow28729@gmail.com",
     github: "https://github.com/Wangh688",
     scholar: "",
     cv: ""
