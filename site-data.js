@@ -96,6 +96,17 @@ window.SITE_DATA = {
   news: [
     { date: "[12/2026]", text: "One paper is accepted to AAAI 2027! 🎉", url: "" }
   ],
-  experience: [],
+  experience: [
+    {
+      period: "2024.09~Now",
+      title: "B.S.",
+      preposition: "in",
+      organization: "Zhengzhou University, School of Computer and Artificial Intelligence"
+    },
+    {
+      period: "2021.09~2024.06",
+      organization: "Xinzheng Second High School"
+    }
+  ],
   awards: []
 };

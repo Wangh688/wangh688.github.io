@@ -142,7 +142,12 @@
     const experience = data.experience || [];
     $('experience-list').hidden = experience.length === 0;
     $('experience-empty').hidden = experience.length > 0;
-    $('experience-list').innerHTML = experience.map((item) => `<article class="experience-item"><p>${escape(localized(item.period))}</p><h3>${escape(localized(item.title))}</h3><p>${escape(localized(item.organization))}</p>${item.description ? `<p>${escape(localized(item.description))}</p>` : ''}</article>`).join('');
+    $('experience-list').innerHTML = experience.map((item) => {
+      const title = item.title ? `<strong>${escape(localized(item.title))}</strong>` : '';
+      const separator = title && item.organization ? ` ${escape(item.preposition || 'at')} ` : '';
+      const description = item.description ? `<p>${escape(localized(item.description))}</p>` : '';
+      return `<li class="experience-item"><div class="experience-row"><span class="experience-period">${escape(localized(item.period))}</span><div>${title}${separator}${escape(localized(item.organization))}${description}</div></div></li>`;
+    }).join('');
     const awards = data.awards || [];
     $('awards-list').hidden = awards.length === 0;
     $('awards-empty').hidden = awards.length > 0;
