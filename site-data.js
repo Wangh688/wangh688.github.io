@@ -93,7 +93,9 @@ window.SITE_DATA = {
     }
   ],
   publicationNote: "† Equal Contribution    * Corresponding Author",
-  news: [],
+  news: [
+    { date: "[12/2026]", text: "One paper is accepted to AAAI 2027! 🎉", url: "" }
+  ],
   experience: [],
   awards: []
 };

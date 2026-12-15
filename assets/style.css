@@ -190,6 +190,9 @@ svg { display: block; }
 .news-item { display: grid; grid-template-columns: 7rem minmax(0,1fr); gap: .75rem; }
 .news-item + .news-item, .experience-item + .experience-item { margin-top: .65rem; }
 .news-date { color: var(--heading); font-weight: bold; }
+#news-list { list-style: disc; padding-left: 1.25rem; }
+#news-list .news-item { display: list-item; }
+#news-list .news-date { color: inherit; font-weight: normal; white-space: nowrap; }
 .experience-item { display: grid; grid-template-columns: 10rem minmax(0,1fr); gap: .2rem 1rem; }
 .experience-item h3, .experience-item p:not(:first-child) { grid-column: 2; }
 .experience-item p:first-child { color: var(--muted); }

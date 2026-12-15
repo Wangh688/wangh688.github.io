@@ -138,7 +138,7 @@
     const news = data.news || [];
     $('news-list').hidden = news.length === 0;
     $('news-empty').hidden = news.length > 0;
-    $('news-list').innerHTML = news.map((item) => `<li class="news-item"><span class="news-date">${escape(item.date)}</span><p>${externalLink(item.url, escape(localized(item.text)))}</p></li>`).join('');
+    $('news-list').innerHTML = news.map((item) => `<li class="news-item"><span class="news-date">${escape(item.date)}</span> ${externalLink(item.url, escape(localized(item.text)))}</li>`).join('');
     const experience = data.experience || [];
     $('experience-list').hidden = experience.length === 0;
     $('experience-empty').hidden = experience.length > 0;
