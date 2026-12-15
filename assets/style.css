@@ -241,8 +241,6 @@ svg { display: block; }
   overflow: hidden;
 }
 .paper-figure img { width: 100%; height: auto; display: block; }
-.paper-figure[href] { cursor: zoom-in; }
-.paper-figure:hover { border-color: #87919d; }
 .paper-figure-placeholder { display: grid; justify-items: center; gap: .35rem; color: var(--muted); }
 .paper-figure-placeholder svg { width: 2rem; height: 2rem; }
 .paper-title {

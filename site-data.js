@@ -44,7 +44,6 @@ window.SITE_DATA = {
       imageAlt: "CFI-MEF pipeline showing causal interventions, factor disentanglement, reliability calibration, and reliability-aware fusion",
       imageWidth: 1800,
       imageHeight: 1013,
-      figureUrl: "./assets/papers/cfi-mef/pipeline.pdf",
       url: "https://github.com/Wangh688/CFI-MEF",
       links: { pdf: "", code: "https://github.com/Wangh688/CFI-MEF" }
     }

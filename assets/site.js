@@ -90,7 +90,7 @@
     }).join(', ');
     const imageUrl = safeUrl(paper.image);
     const figure = imageUrl ? `<img src="${escape(imageUrl)}" alt="${escape(localized(paper.imageAlt) || title)}" loading="lazy" width="${escape(paper.imageWidth || 400)}" height="${escape(paper.imageHeight || 250)}">` : `<div class="paper-figure-placeholder">${icon.paper}<span>${escape(paper.shortVenue || 'PAPER')}</span></div>`;
-    const figureMarkup = safeUrl(paper.figureUrl) ? externalLink(paper.figureUrl, figure, 'paper-figure') : `<div class="paper-figure">${figure}</div>`;
+    const figureMarkup = `<div class="paper-figure">${figure}</div>`;
     const venueName = escape(localized(paper.venue));
     const venueAcronym = paper.shortVenue ? ` (<strong>${escape(paper.shortVenue)}</strong>)` : '';
     const venue = [venueName + venueAcronym, paper.year ? escape(paper.year) : ''].filter(Boolean).join(', ');
