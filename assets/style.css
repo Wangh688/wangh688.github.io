@@ -234,7 +234,7 @@ svg { display: block; }
   display: grid;
   place-items: center;
   background: #fff;
-  border: 1px solid #d9d9d9;
+  border: 2px solid #a2a9b1;
   border-radius: 6px;
   padding: 3px;
   width: 100%;
@@ -242,7 +242,7 @@ svg { display: block; }
 }
 .paper-figure img { width: 100%; height: auto; display: block; }
 .paper-figure[href] { cursor: zoom-in; }
-.paper-figure:hover { border-color: #a2a9b1; }
+.paper-figure:hover { border-color: #87919d; }
 .paper-figure-placeholder { display: grid; justify-items: center; gap: .35rem; color: var(--muted); }
 .paper-figure-placeholder svg { width: 2rem; height: 2rem; }
 .paper-title {
@@ -258,7 +258,7 @@ svg { display: block; }
   padding: 0;
   border: 0;
   background: none;
-  color: #1672d5;
+  color: #000;
   font-size: 1.28rem;
   line-height: 1.3;
   font-weight: 700;
