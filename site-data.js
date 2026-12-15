@@ -111,5 +111,11 @@ window.SITE_DATA = {
       organization: "Xinzheng Second High School"
     }
   ],
-  awards: []
+  awards: [
+    {
+      title: "University Scholarship and Merit Student",
+      year: "2025, 2026",
+      organization: "Zhengzhou University, China"
+    }
+  ]
 };

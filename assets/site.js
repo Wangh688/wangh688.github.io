@@ -154,7 +154,11 @@
     const awards = data.awards || [];
     $('awards-list').hidden = awards.length === 0;
     $('awards-empty').hidden = awards.length > 0;
-    $('awards-list').innerHTML = awards.map((item) => `<li class="news-item"><span class="news-date">${escape(item.year)}</span><p>${escape(localized(item.title))}</p></li>`).join('');
+    $('awards-list').innerHTML = awards.map((item) => {
+      const year = item.year ? ` <span class="award-year">${escape(item.year)}</span>` : '';
+      const organization = item.organization ? ` <span>${escape(localized(item.organization))}</span>` : '';
+      return `<li><div class="award-row"><span>${escape(localized(item.title))}${year}</span>${organization}</div></li>`;
+    }).join('');
   }
 
   function render() {

@@ -57,7 +57,7 @@ Use relative asset paths starting with `./assets/` to support both a GitHub Page
 ```javascript
 news: [{ date: "", text: "", url: "" }],
 experience: [{ period: "", title: "", organization: "", description: "" }],
-awards: [{ year: "", title: "" }]
+awards: [{ title: "", year: "", organization: "" }]
 ```
 
 ## Preview
