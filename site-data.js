@@ -69,6 +69,27 @@ window.SITE_DATA = {
       imageHeight: 1013,
       url: "",
       links: { pdf: "", code: "" }
+    },
+    {
+      title: "NightPilot: Interpretable Control and Utility-Driven Selection for Low-Light Image Enhancement",
+      authors: [
+        { name: "Hao Wang", isSelf: true },
+        { name: "Yi Xiao", marker: "*" },
+        { name: "Dexuan Zhao" },
+        { name: "Tingting Zheng" },
+        { name: "Mingliang Xu" }
+      ],
+      status: "Under Review",
+      year: "",
+      venue: "",
+      shortVenue: "",
+      badges: [],
+      image: "./assets/papers/nightpilot/motivation.png",
+      imageAlt: "NightPilot motivation comparing conventional low-light image enhancement with interpretable control, multi-agent collaboration, and utility-driven selection",
+      imageWidth: 1800,
+      imageHeight: 928,
+      url: "",
+      links: { pdf: "", code: "" }
     }
   ],
   publicationNote: "† Equal Contribution    * Corresponding Author",
