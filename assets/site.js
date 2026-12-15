@@ -38,7 +38,6 @@
     const profile = data.profile;
     $('name').textContent = profile.name;
     $('name-cn').textContent = localized(profile.nameChinese);
-    $('display-name').textContent = profile.name;
     const biography = profile.biography || [];
     const affiliation = externalLink(profile.affiliationUrl, escape(localized(profile.affiliation)));
     const schoolLink = externalLink(profile.schoolUrl, escape(profile.school));
