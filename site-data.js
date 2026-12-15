@@ -22,9 +22,9 @@ window.SITE_DATA = {
     cv: ""
   },
   researchInterests: [
-    "Low-level Vision, Image Fusion, Low-light Image Enhancement",
+    "Low-level Vision, Image Fusion, All-in-One Image Restoration",
     "Causal Disentanglement, Counterfactual Learning",
-    "Multi-view Clustering, Representation Learning, Contrastive Learning"
+    "Visual Foundation Models, Representation Learning, Contrastive Learning"
   ],
   projects: [],
   // Publications appear in this order. See README.md for the data format.
